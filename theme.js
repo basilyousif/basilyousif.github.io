@@ -19,7 +19,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.theme-toggle');
-    let animationTimer;
 
     function updateToggle() {
       toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
@@ -40,11 +39,6 @@
         localStorage.setItem(storageKey, chosenTheme);
       } catch {
         // The selected theme remains active for the current visit.
-      }
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('theme-changing');
-        clearTimeout(animationTimer);
-        animationTimer = setTimeout(() => root.classList.remove('theme-changing'), 190);
       }
     });
   });

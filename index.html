@@ -27,8 +27,8 @@
   <main id="main" class="container" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">Hey, I’m Basil Yousif</h1>
-      <p>I’m a computer science student at UT Arlington, graduating in May 2027. I’m interested in building software and learning how the systems behind it work.</p>
-      <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I worked on Lens recommendations and QR code services.</p>
+      <p>I’m a computer science student at UT Arlington, graduating in May 2027. I enjoy building software and figuring out what happens behind the scenes, whether that’s how a search returns the right result or how a service handles more traffic.</p>
+      <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I worked on Lens recommendations and a Go service that hosts QR codes. I’ve also built search tools for SEC filings and NBA stats and worked on cloud and edge computing research at UT Arlington.</p>
       <ul class="link-list" aria-label="Profiles">
         <li><a href="https://github.com/basilyousif">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/basilyousif/">LinkedIn</a></li>
@@ -46,9 +46,22 @@
               <p class="date">Summer 2026</p>
             </div>
             <div class="experience-detail">
-              <p>Migrated an hourly Lens recommendation pipeline to structured metadata. BigQuery cost per job fell 13% and data scanned fell 44% across the migrated jobs I compared.</p>
-              <p>I also built most of QR Service Phase 2, verified hosted QR images in staging, and handed the in-progress work to my manager.</p>
-              <p class="tools">Airflow, BigQuery, Go, gRPC</p>
+              <p><strong>Lens recommendations.</strong> Migrated an hourly production pipeline serving 126 downstream tasks to typed metadata. Across 92 matched tasks, BigQuery cost per job fell <strong>13%</strong>, data scanned fell <strong>44%</strong>, and runtime fell 6%. I compared 10.9 million output rows across 32 production checks before moving off the legacy source.</p>
+              <p><strong>QR Service Phase 2.</strong> Built most of the work to give callers a durable URL for a QR image while preserving existing inline SVG responses. I added an ID for each generation attempt, verified both response formats in staging, and handed off Phase 2 to my manager while it was still in progress.</p>
+              <dl class="tools">
+                <div>
+                  <dt>Lens pipeline</dt>
+                  <dd>Apache Airflow, BigQuery, SQL, Grafana, Flowrida, Git and GitHub</dd>
+                </div>
+                <div>
+                  <dt>QR service</dt>
+                  <dd>Go, gRPC, Protocol Buffers, Buf, protoc, C++, CGO, SVG, BOLT Go SDK, HTTPS, AWS, Google Cloud, Snap Service Mesh, Switchboard</dd>
+                </div>
+                <div>
+                  <dt>Delivery and verification</dt>
+                  <dd>SnapCI, Machamp, Autopilot, Google Cloud Logging, Fungo, Zap, gometrics, Go tests and race detector, go vet, golangci-lint, grpcurl, curl, xmllint, file, gcloud CLI</dd>
+                </div>
+              </dl>
             </div>
           </article>
 
@@ -59,20 +72,24 @@
               <p class="date">Summer 2025</p>
             </div>
             <div class="experience-detail">
-              <p>Built a chatbot for SEC filings that improved search precision from 68% to 85%. I also cut CI build time from 15 to nine minutes.</p>
-              <p class="tools">Python, LangChain, AWS</p>
+              <p>Built a chatbot for SEC filings that improved search precision from 68% to 85%. I built a serverless backend that supported 500+ concurrent queries and cut CI build time from 15 to nine minutes.</p>
+              <dl class="tools">
+                <div><dt>Tools</dt><dd>Python, LangChain, AWS Lambda, Git, CI/CD</dd></div>
+              </dl>
             </div>
           </article>
 
           <article class="experience-item">
             <div class="experience-role">
               <h3>Research Assistant</h3>
-              <p>Abacus Lab, <a href="https://www.uta.edu/">UT Arlington</a></p>
+              <p><a href="https://www.uta.edu/academics/schools-colleges/engineering/academics/departments/cse/research">Abacus Cloud and Edge Systems Lab</a>, UT Arlington</p>
               <p class="date">Summer 2024</p>
             </div>
             <div class="experience-detail">
-              <p>Found resource bottlenecks that held throughput at 450 jobs per hour and helped raise it to 518. I also built a tool to compare how much memory different configurations used.</p>
-              <p class="tools">Python, Docker</p>
+              <p>Worked on cloud resource allocation and edge computing. I helped raise throughput from 450 to 518 jobs per hour and built a tool to compare how much memory different configurations used.</p>
+              <dl class="tools">
+                <div><dt>Tools</dt><dd>Python, Docker</dd></div>
+              </dl>
             </div>
           </article>
         </div>
@@ -82,7 +99,11 @@
         <h2 id="projects-title">Projects</h2>
         <article class="project">
           <h3>NBAdb</h3>
-          <p>A search engine for NBA box scores. Ask a question in plain English and get a ranking, game log, or player comparison from a C++ engine.</p>
+          <p>A search engine for NBA box scores. Gemini turns a plain-English question into filters, and a C++ engine calculates rankings, game logs, counts, and player comparisons from six seasons of game logs.</p>
+          <dl class="tools">
+            <div><dt>Engine and data</dt><dd>C++17, GNU Make, GCC, MinGW, Linux, PyArrow, Parquet, CSV</dd></div>
+            <div><dt>Web and deployment</dt><dd>Python, Flask, Waitress, Gemini API, HTML, CSS, JavaScript, Docker, Render, Git and GitHub</dd></div>
+          </dl>
           <ul class="link-list" aria-label="NBAdb links">
             <li><a href="https://nbadb-basil.onrender.com/" aria-label="Try the NBAdb live demo">demo</a></li>
             <li><a href="https://github.com/basilyousif/NBAdb" aria-label="View NBAdb on GitHub">source</a></li>
@@ -90,12 +111,20 @@
         </article>
       </section>
     </div>
+    <p class="updated">Last updated <time datetime="2026-12-22">December 22, 2026</time></p>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p>Last updated <time datetime="2026-12-22">December 22, 2026</time></p>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="footer-identity">
+        <p>Basil Yousif</p>
+        <p>Software Engineer</p>
+      </div>
+      <ul class="footer-links" aria-label="Contact and profiles">
+        <li><a href="https://github.com/basilyousif">github.com/basilyousif</a></li>
+        <li><a href="https://www.linkedin.com/in/basilyousif/">linkedin.com/in/basilyousif</a></li>
+        <li><a href="mailto:basilyousif05@gmail.com">basilyousif05@gmail.com</a></li>
+      </ul>
     </div>
   </footer>
 </body>
