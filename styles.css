@@ -126,6 +126,8 @@ h1 {
   list-style: none;
 }
 
+.play-link { color: var(--muted); }
+
 .page-section {
   border-top: 1px solid var(--rule);
   padding-block: 23px 28px;
@@ -149,6 +151,21 @@ h3 {
 
 .experience-list { display: grid; gap: 26px; }
 
+.experience-item {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 12px;
+}
+
+.company-logo {
+  grid-row: 1 / span 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  object-fit: contain;
+}
+
 .experience-role {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -157,20 +174,17 @@ h3 {
 }
 
 .experience-role p { color: var(--muted); font-size: 0.91rem; }
+.company span { display: inline-block; margin-left: 0.4em; }
 .date { grid-column: 2; grid-row: 1; white-space: nowrap; }
+.experience-detail { grid-column: 2; }
 .experience-detail { margin-top: 6px; }
 .experience-detail p + p { margin-top: 8px; }
 .tools {
-  display: grid;
-  gap: 4px;
-  margin: 9px 0 0;
   color: var(--muted);
   font-size: 0.86rem;
 }
 
-.tools dt, .tools dd { display: inline; }
-.tools dt { color: var(--ink); font-weight: 600; }
-.tools dd { margin: 0 0 0 0.4rem; }
+.tools span { padding-inline: 0.18em; }
 
 .updated {
   margin-bottom: 18px;

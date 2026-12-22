@@ -27,11 +27,12 @@
   <main id="main" class="container" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">Hey, I’m Basil Yousif</h1>
-      <p>I’m a computer science student at UT Arlington, graduating in May 2027. I enjoy building software and figuring out what happens behind the scenes, whether that’s how a search returns the right result or how a service handles more traffic.</p>
-      <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I worked on Lens recommendations and a Go service that hosts QR codes. I’ve also built search tools for SEC filings and NBA stats and worked on cloud and edge computing research at UT Arlington.</p>
+      <p>I’m a computer science student at UT Arlington, graduating in May 2027. I’m interested in distributed systems, databases, cloud computing, AI/ML, and the infrastructure behind them.</p>
+      <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I worked on Lens recommendations and a service for hosting QR code images.</p>
       <ul class="link-list" aria-label="Profiles">
         <li><a href="https://github.com/basilyousif">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/basilyousif/">LinkedIn</a></li>
+        <li><a class="play-link" href="play/">Try a game <span aria-hidden="true">↗</span></a></li>
       </ul>
     </section>
 
@@ -40,56 +41,43 @@
         <h2 id="experience-title">Experience</h2>
         <div class="experience-list">
           <article class="experience-item">
+            <img class="company-logo" src="assets/snap-mark.png" alt="" width="30" height="30">
             <div class="experience-role">
               <h3>Software Engineer Intern</h3>
-              <p><a href="https://www.snap.com/?lang=en-US">Snap Inc.</a></p>
-              <p class="date">Summer 2026</p>
+              <p class="company"><a href="https://www.snap.com/?lang=en-US">Snap Inc.</a> <span>Santa Monica, CA</span></p>
+              <p class="date">Jun–Aug 2026</p>
             </div>
             <div class="experience-detail">
-              <p><strong>Lens recommendations.</strong> Migrated an hourly production pipeline serving 126 downstream tasks to typed metadata. Across 92 matched tasks, BigQuery cost per job fell <strong>13%</strong>, data scanned fell <strong>44%</strong>, and runtime fell 6%. I compared 10.9 million output rows across 32 production checks before moving off the legacy source.</p>
-              <p><strong>QR Service Phase 2.</strong> Built most of the work to give callers a durable URL for a QR image while preserving existing inline SVG responses. I added an ID for each generation attempt, verified both response formats in staging, and handed off Phase 2 to my manager while it was still in progress.</p>
-              <dl class="tools">
-                <div>
-                  <dt>Lens pipeline</dt>
-                  <dd>Apache Airflow, BigQuery, SQL, Grafana, Flowrida, Git and GitHub</dd>
-                </div>
-                <div>
-                  <dt>QR service</dt>
-                  <dd>Go, gRPC, Protocol Buffers, Buf, protoc, C++, CGO, SVG, BOLT Go SDK, HTTPS, AWS, Google Cloud, Snap Service Mesh, Switchboard</dd>
-                </div>
-                <div>
-                  <dt>Delivery and verification</dt>
-                  <dd>SnapCI, Machamp, Autopilot, Google Cloud Logging, Fungo, Zap, gometrics, Go tests and race detector, go vet, golangci-lint, grpcurl, curl, xmllint, file, gcloud CLI</dd>
-                </div>
-              </dl>
+              <p>Moved an hourly pipeline that finds Lens recommendations to a structured source. Across 92 comparable tasks, cost per job fell 13% and data scanned fell 44%.</p>
+              <p class="tools">Lens recommendations <span aria-hidden="true">·</span> Airflow, BigQuery, Grafana</p>
+              <p>Built most of QR Service Phase 2, giving callers a link to a hosted QR image while keeping the existing response available. I tested both formats in staging and handed off Phase 2 while it was still in progress.</p>
+              <p class="tools">QR Service <span aria-hidden="true">·</span> Go, gRPC, Protocol Buffers</p>
             </div>
           </article>
 
           <article class="experience-item">
+            <img class="company-logo" src="assets/seo-mark.png" alt="" width="30" height="30">
             <div class="experience-role">
               <h3>Software Engineer Intern</h3>
-              <p><a href="https://www.seo-usa.org/">Sponsors for Educational Opportunity</a></p>
-              <p class="date">Summer 2025</p>
+              <p class="company"><a href="https://www.seo-usa.org/">Sponsors for Educational Opportunity</a> <span>New York, NY</span></p>
+              <p class="date">May–Aug 2025</p>
             </div>
             <div class="experience-detail">
-              <p>Built a chatbot for SEC filings that improved search precision from 68% to 85%. I built a serverless backend that supported 500+ concurrent queries and cut CI build time from 15 to nine minutes.</p>
-              <dl class="tools">
-                <div><dt>Tools</dt><dd>Python, LangChain, AWS Lambda, Git, CI/CD</dd></div>
-              </dl>
+              <p>Built a chatbot for SEC filings that improved search precision from 68% to 85%. I also cut automated build time from 15 to 9 minutes.</p>
+              <p class="tools">Python, LangChain, AWS Lambda</p>
             </div>
           </article>
 
           <article class="experience-item">
+            <img class="company-logo" src="assets/uta-mark.png" alt="" width="30" height="30">
             <div class="experience-role">
               <h3>Research Assistant</h3>
-              <p><a href="https://www.uta.edu/academics/schools-colleges/engineering/academics/departments/cse/research">Abacus Cloud and Edge Systems Lab</a>, UT Arlington</p>
-              <p class="date">Summer 2024</p>
+              <p class="company"><a href="https://www.uta.edu/academics/schools-colleges/engineering/academics/departments/cse/research">Abacus Cloud and Edge Systems Lab, UT Arlington</a> <span>Arlington, TX</span></p>
+              <p class="date">May–Aug 2024</p>
             </div>
             <div class="experience-detail">
-              <p>Worked on cloud resource allocation and edge computing. I helped raise throughput from 450 to 518 jobs per hour and built a tool to compare how much memory different configurations used.</p>
-              <dl class="tools">
-                <div><dt>Tools</dt><dd>Python, Docker</dd></div>
-              </dl>
+              <p>Helped a cloud system handle 518 jobs per hour, up from 450, and built a tool to compare memory use across configurations.</p>
+              <p class="tools">Python, Docker</p>
             </div>
           </article>
         </div>
@@ -99,11 +87,8 @@
         <h2 id="projects-title">Projects</h2>
         <article class="project">
           <h3>NBAdb</h3>
-          <p>A search engine for NBA box scores. Gemini turns a plain-English question into filters, and a C++ engine calculates rankings, game logs, counts, and player comparisons from six seasons of game logs.</p>
-          <dl class="tools">
-            <div><dt>Engine and data</dt><dd>C++17, GNU Make, GCC, MinGW, Linux, PyArrow, Parquet, CSV</dd></div>
-            <div><dt>Web and deployment</dt><dd>Python, Flask, Waitress, Gemini API, HTML, CSS, JavaScript, Docker, Render, Git and GitHub</dd></div>
-          </dl>
+          <p class="tools">C++17, Python, Flask, Gemini API, Docker, Render</p>
+          <p>Search NBA game logs in plain English for rankings, game logs, and player comparisons.</p>
           <ul class="link-list" aria-label="NBAdb links">
             <li><a href="https://nbadb-basil.onrender.com/" aria-label="Try the NBAdb live demo">demo</a></li>
             <li><a href="https://github.com/basilyousif/NBAdb" aria-label="View NBAdb on GitHub">source</a></li>
