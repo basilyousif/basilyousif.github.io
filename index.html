@@ -14,8 +14,8 @@
   <header class="site-header">
     <div class="container header-content">
       <nav aria-label="Main">
-        <a href="#projects">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="assets/basil-yousif-resume.pdf">Resume</a>
       </nav>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -27,68 +27,69 @@
   <main id="main" class="container" tabindex="-1">
     <section class="intro" aria-labelledby="intro-title">
       <h1 id="intro-title">Hey, I’m Basil Yousif</h1>
-      <p>I study computer science at UT Arlington and graduate in May 2027. I like building tools for working with data. At Snap, I worked on the systems that help Snapchat find and rank Lenses. Outside of work, I built NBAdb because I wanted an easier way to look up NBA stats.</p>
+      <p>I’m a computer science student at UT Arlington, graduating in May 2027. I’m interested in building software and learning how the systems behind it work.</p>
+      <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I worked on Lens recommendations and QR code services.</p>
       <ul class="link-list" aria-label="Profiles">
         <li><a href="https://github.com/basilyousif">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/basilyousif/">LinkedIn</a></li>
       </ul>
     </section>
 
-    <section class="page-section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <article class="project">
-        <div>
-          <h3>NBAdb</h3>
-          <p>Search NBA game logs in plain English. Gemini translates the question and my C++ engine calculates the answer. Try a scoring leaderboard, a player comparison, or a game-by-game lookup.</p>
-          <ul class="link-list" aria-label="NBAdb links">
-            <li><a href="https://nbadb-basil.onrender.com/" aria-label="Try the NBAdb live demo">Live demo</a></li>
-            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="View NBAdb on GitHub">Source code</a></li>
-          </ul>
+    <div class="portfolio-entries">
+      <section class="page-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="experience-role">
+              <h3>Software Engineer Intern</h3>
+              <p><a href="https://www.snap.com/?lang=en-US">Snap Inc.</a></p>
+              <p class="date">Summer 2026</p>
+            </div>
+            <div class="experience-detail">
+              <p>Migrated an hourly Lens recommendation pipeline to structured metadata. BigQuery cost per job fell 13% and data scanned fell 44% across the migrated jobs I compared.</p>
+              <p>I also built most of QR Service Phase 2, verified hosted QR images in staging, and handed the in-progress work to my manager.</p>
+              <p class="tools">Airflow, BigQuery, Go, gRPC</p>
+            </div>
+          </article>
+
+          <article class="experience-item">
+            <div class="experience-role">
+              <h3>Software Engineer Intern</h3>
+              <p><a href="https://www.seo-usa.org/">Sponsors for Educational Opportunity</a></p>
+              <p class="date">Summer 2025</p>
+            </div>
+            <div class="experience-detail">
+              <p>Built a chatbot for SEC filings that improved search precision from 68% to 85%. I also cut CI build time from 15 to nine minutes.</p>
+              <p class="tools">Python, LangChain, AWS</p>
+            </div>
+          </article>
+
+          <article class="experience-item">
+            <div class="experience-role">
+              <h3>Research Assistant</h3>
+              <p>Abacus Lab, <a href="https://www.uta.edu/">UT Arlington</a></p>
+              <p class="date">Summer 2024</p>
+            </div>
+            <div class="experience-detail">
+              <p>Found resource bottlenecks that held throughput at 450 jobs per hour and helped raise it to 518. I also built a tool to compare how much memory different configurations used.</p>
+              <p class="tools">Python, Docker</p>
+            </div>
+          </article>
         </div>
-        <a class="project-image" href="https://nbadb-basil.onrender.com/" aria-label="Open the NBAdb live demo">
-          <img src="assets/nbadb-demo.webp" alt="NBAdb search page with example questions and an illustrated indoor basketball court" width="1200" height="820">
-        </a>
-      </article>
-    </section>
+      </section>
 
-    <section class="page-section" id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title">Experience</h2>
-      <div class="experience-list">
-        <article class="experience-item">
-          <div class="experience-role">
-            <h3>Snap Inc.</h3>
-            <p>Software Engineer Intern</p>
-            <p class="date">Jun–Aug 2026</p>
-          </div>
-          <div class="experience-detail">
-            <p>Migrated an hourly Lens recommendation pipeline to structured metadata. Across the migrated jobs I compared, BigQuery cost per job fell 13% and data scanned fell 44%. I checked the old and new outputs side by side before switching production over.</p>
-            <p>I also started and built most of QR Service Phase 2, including support for hosted QR images. I verified the hosted images in staging and handed the remaining work to my manager while Phase 2 was still in progress.</p>
-          </div>
+      <section class="page-section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <article class="project">
+          <h3>NBAdb</h3>
+          <p>A search engine for NBA box scores. Ask a question in plain English and get a ranking, game log, or player comparison from a C++ engine.</p>
+          <ul class="link-list" aria-label="NBAdb links">
+            <li><a href="https://nbadb-basil.onrender.com/" aria-label="Try the NBAdb live demo">demo</a></li>
+            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="View NBAdb on GitHub">source</a></li>
+          </ul>
         </article>
-
-        <article class="experience-item">
-          <div class="experience-role">
-            <h3>Sponsors for Educational Opportunity</h3>
-            <p>Software Engineer Intern</p>
-            <p class="date">May–Aug 2025</p>
-          </div>
-          <div class="experience-detail">
-            <p>Built an AI chatbot that improved SEC filing search precision from 68% to 85%. I also shortened CI builds from 15 minutes to nine and built a serverless backend for concurrent queries.</p>
-          </div>
-        </article>
-
-        <article class="experience-item">
-          <div class="experience-role">
-            <h3>UT Arlington</h3>
-            <p>Research Assistant, Abacus Lab</p>
-            <p class="date">May–Aug 2024</p>
-          </div>
-          <div class="experience-detail">
-            <p>Used Python to identify resource allocation bottlenecks and raise throughput from 450 to 518 jobs per hour. Built a Dockerized tool to compare configurations and their memory usage.</p>
-          </div>
-        </article>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

@@ -44,7 +44,7 @@ h1, h2, h3, p { margin: 0; }
 p + p { margin-top: 0.65rem; }
 
 .container {
-  width: min(690px, calc(100% - 52px));
+  width: min(810px, calc(100% - 52px));
   margin-inline: auto;
 }
 
@@ -125,9 +125,15 @@ h1 {
   list-style: none;
 }
 
+.portfolio-entries {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 68px);
+  border-top: 1px solid var(--rule);
+}
+
 .page-section {
   padding-block: 23px 28px;
-  border-top: 1px solid var(--rule);
   scroll-margin-top: 16px;
 }
 
@@ -144,21 +150,7 @@ h3 {
   line-height: 1.4;
 }
 
-.project {
-  display: grid;
-  grid-template-columns: 1fr minmax(160px, 210px);
-  align-items: center;
-  gap: 24px;
-}
-
 .project p, .experience-detail p { margin-top: 5px; }
-.project-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
 
 .experience-list { display: grid; gap: 23px; }
 
@@ -173,6 +165,7 @@ h3 {
 .date { grid-column: 2; grid-row: 1; white-space: nowrap; }
 .experience-detail { margin-top: 6px; }
 .experience-detail p + p { margin-top: 8px; }
+.tools { color: var(--muted); font-size: 0.83rem; }
 
 .footer-content {
   padding-block: 17px 24px;
@@ -191,10 +184,13 @@ h3 {
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 650px) {
   .container { width: calc(100% - 40px); }
-  .project { grid-template-columns: 1fr; gap: 13px; }
-  .project-image { max-width: 230px; }
+  .portfolio-entries { grid-template-columns: 1fr; gap: 0; }
+  .page-section + .page-section { border-top: 1px solid var(--rule); }
+}
+
+@media (max-width: 390px) {
   .experience-role { grid-template-columns: 1fr; }
   .date { grid-column: auto; grid-row: auto; }
 }
