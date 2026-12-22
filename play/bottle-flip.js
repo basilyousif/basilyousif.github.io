@@ -17,10 +17,13 @@
   const gravity = 840;
   const turn = 2 * Math.PI;
   const step = 1 / 120;
-  const restingPose = { x: 253, y: floor - bottleHeight / 2, angle: 0 };
+  const restingPose = { x: 215, y: floor - bottleHeight / 2, angle: 0 };
+  const openingPower = 0.61;
+  const possibleTargets = [0.43, 0.51, 0.585, 0.655, 0.735, 0.81];
+  const recordKey = 'basil-portfolio-bottle-best';
   const colors = {
-    light: { wall: '#edf1ee', desk: '#d2dbd2', edge: '#b1beb2', shadow: '#263d3628' },
-    dark: { wall: '#222b28', desk: '#303c36', edge: '#4e6056', shadow: '#0e151380' },
+    light: { wall: '#edf1ee', desk: '#d2dbd2', edge: '#b1beb2', shadow: '#263d3628', stripe: '#88631d' },
+    dark: { wall: '#222b28', desk: '#303c36', edge: '#4e6056', shadow: '#0e151380', stripe: '#e5bd69' },
   };
 
   let pose = restingPose;
@@ -30,6 +33,14 @@
   let frameId;
   let streak = 0;
   let best = 0;
+  let targetAnchor = openingPower;
+  let target = makeTarget(targetAnchor);
+
+  try {
+    best = Math.max(0, Number.parseInt(localStorage.getItem(recordKey), 10) || 0);
+  } catch {
+    // The personal best still works during this visit when storage is unavailable.
+  }
 
   function drawBottle() {
     paint.save();
@@ -70,6 +81,8 @@
     paint.fillRect(0, floor, desk.width, desk.height - floor);
     paint.fillStyle = palette.edge;
     paint.fillRect(0, floor, desk.width, 2);
+    paint.fillStyle = palette.stripe;
+    paint.fillRect(target.left, floor + 2, target.right - target.left, 7);
     paint.fillStyle = palette.shadow;
     paint.beginPath();
     paint.ellipse(pose.x, floor + 8, 23, 4, 0, 0, turn);
@@ -80,7 +93,7 @@
   function setPower(value) {
     power = Math.max(0, Math.min(1, value));
     powerFill.style.transform = `scaleX(${power})`;
-    meter.setAttribute('aria-valuenow', String(Math.round(power * 100)));
+    meter.setAttribute('aria-valuenow', (power * 100).toFixed(1));
   }
 
   function setState(next) {
@@ -89,27 +102,99 @@
     flip.setAttribute('aria-disabled', String(next === 'flying' || next === 'dragging'));
   }
 
-  function landingRange() {
-    const taper = Math.min(0.025, Math.max(0, streak - 2) * 0.004);
-    return { min: 0.54 + taper, max: 0.69 - taper };
+  function trajectory(force, balancedPower) {
+    const rise = 260 + 250 * force;
+    const airtime = 2 * rise / gravity;
+    const forward = 58 + 170 * force;
+    const spin = turn * (1 + 0.95 * (force - balancedPower)) / airtime;
+    function at(time) {
+      return {
+        x: restingPose.x + forward * time,
+        y: restingPose.y - rise * time + gravity * time ** 2 / 2,
+        angle: spin * time,
+      };
+    }
+
+    let time = airtime / 2;
+    let impact;
+    let reach;
+    do {
+      time += step;
+      impact = at(time);
+      reach = (Math.abs(Math.cos(impact.angle)) * bottleHeight
+             + Math.abs(Math.sin(impact.angle)) * bottleWidth) / 2;
+    } while (impact.y + reach < floor);
+    return { at, time, impact };
+  }
+
+  function makeTarget(center) {
+    const halfWidth = Math.max(0.022, 0.061 - streak * 0.008);
+    const min = center - halfWidth;
+    const max = center + halfWidth;
+    return {
+      center, min, max,
+      left: trajectory(min, center).impact.x,
+      right: trajectory(max, center).impact.x,
+    };
   }
 
   function showLandingRange() {
-    const { min, max } = landingRange();
+    const { min, max } = target;
     powerTarget.style.left = `${min * 100}%`;
     powerTarget.style.width = `${(max - min) * 100}%`;
-    meter.setAttribute('aria-description', `Landing range ${Math.round(min * 100)} to ${Math.round(max * 100)} percent`);
+    meter.setAttribute('aria-description', `Landing range ${(min * 100).toFixed(1)} to ${(max * 100).toFixed(1)} percent`);
   }
 
-  function finish(landed) {
+  function startAiming(mode) {
+    cancelAnimationFrame(frameId);
+    pose = restingPose;
+    target = makeTarget(targetAnchor);
+    showLandingRange();
+    setPower(0);
+    setState(mode);
+    draw();
+
+    const sliding = streak >= 5 && !reducedMotion.matches;
+    if (mode !== 'charging' && !sliding) return;
+
+    const start = performance.now();
+    function aim(now) {
+      const elapsed = now - start;
+      if (sliding) {
+        target = makeTarget(targetAnchor + 0.058 * Math.sin(elapsed / 500));
+        showLandingRange();
+        draw();
+      }
+      if (mode === 'charging') {
+        const phase = (elapsed / 1250) % 2;
+        setPower(1 - Math.abs(phase - 1));
+      }
+      frameId = requestAnimationFrame(aim);
+    }
+    frameId = requestAnimationFrame(aim);
+  }
+
+  function finish(miss) {
+    const landed = !miss;
     streak = landed ? streak + 1 : 0;
-    best = Math.max(streak, best);
+    if (streak > best) {
+      best = streak;
+      try {
+        localStorage.setItem(recordKey, String(best));
+      } catch {
+        // Keep the current visit's record in memory.
+      }
+    }
     streakLabel.textContent = String(streak);
     bestLabel.textContent = String(best);
-    status.textContent = landed ? `Landed upright. Streak ${streak}.` : 'It tipped over. Try another flip.';
+    const nextChallenge = streak === 5 && !reducedMotion.matches ? ' The stripe now slides while you aim.' : '';
+    status.textContent = miss || `Landed upright. Streak ${streak}.${nextChallenge}`;
     const side = Math.sin(pose.angle) < 0 ? -1 : 1;
     pose = { x: pose.x, y: floor - (landed ? bottleHeight : bottleWidth) / 2,
              angle: landed ? 0 : side * Math.PI / 2 };
+    const alternatives = possibleTargets.filter(center => Math.abs(center - target.center) >= 0.09);
+    targetAnchor = landed ? alternatives[Math.floor(Math.random() * alternatives.length)] : openingPower;
+    target = makeTarget(targetAnchor);
     showLandingRange();
     draw();
     setState('ready');
@@ -120,45 +205,35 @@
     status.textContent = '';
     setState('flying');
 
-    const rise = 260 + 250 * power;
-    const airtime = 2 * rise / gravity;
-    const spin = turn * (0.42 + 0.95 * power) / airtime;
+    const { center, min, max } = target;
+    const flight = trajectory(power, center);
     const start = performance.now();
-    const { min, max } = landingRange();
-    const inRange = power >= min && power <= max;
-    let simulated = 0;
 
-    function advance(time) {
-      while (simulated < time) {
-        simulated += step;
-        const angle = spin * simulated;
-        const x = restingPose.x + 108 * simulated;
-        const y = restingPose.y - rise * simulated + gravity * simulated ** 2 / 2;
-        const reach = (Math.abs(Math.cos(angle)) * bottleHeight + Math.abs(Math.sin(angle)) * bottleWidth) / 2;
-        pose = { x, y, angle };
-        if (simulated >= airtime / 2 && y + reach >= floor) {
-          const tilt = Math.atan2(Math.sin(angle), Math.cos(angle));
-          finish(inRange && Math.abs(tilt) <= 0.49);
-          return;
-        }
+    function advance(elapsed) {
+      if (elapsed >= flight.time) {
+        pose = flight.impact;
+        const tilt = Math.atan2(Math.sin(pose.angle), Math.cos(pose.angle));
+        let miss = '';
+        if (power < min) miss = 'Landed short. Streak reset.';
+        else if (power > max) miss = 'Overshot the stripe. Streak reset.';
+        else if (Math.abs(tilt) > 0.49) miss = 'It tipped over. Streak reset.';
+        finish(miss);
+        return;
       }
+      pose = flight.at(elapsed);
       draw();
       frameId = requestAnimationFrame(now => advance((now - start) / 1000));
     }
 
-    if (reducedMotion.matches) advance(airtime + 0.3);
+    if (reducedMotion.matches) advance(flight.time);
     else frameId = requestAnimationFrame(now => advance((now - start) / 1000));
   }
 
   desk.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || state === 'flying' || state === 'dragging') return;
-    cancelAnimationFrame(frameId);
     pointer = { id: event.pointerId, y: event.clientY };
     desk.setPointerCapture(event.pointerId);
-    pose = restingPose;
-    setPower(0);
-    setState('dragging');
-    draw();
+    startAiming('dragging');
   });
 
   function updateDrag(event) {
@@ -172,16 +247,21 @@
   desk.addEventListener('pointerup', event => {
     if (pointer?.id !== event.pointerId) return;
     updateDrag(event);
-    pointer = undefined;
-    if (power >= 0.05) throwBottle();
-    else setState('ready');
+    if (power >= 0.05) {
+      pointer = undefined;
+      throwBottle();
+    } else cancelDrag(event);
   });
 
   function cancelDrag(event) {
     if (pointer?.id !== event.pointerId) return;
+    cancelAnimationFrame(frameId);
     pointer = undefined;
+    target = makeTarget(targetAnchor);
+    showLandingRange();
     setPower(0);
     setState('ready');
+    draw();
   }
 
   desk.addEventListener('pointercancel', cancelDrag);
@@ -194,20 +274,11 @@
       return;
     }
 
-    pose = restingPose;
-    draw();
-    setPower(0);
-    setState('charging');
-    const started = performance.now();
-    function charge(now) {
-      const phase = ((now - started) / 1250) % 2;
-      setPower(1 - Math.abs(phase - 1));
-      frameId = requestAnimationFrame(charge);
-    }
-    frameId = requestAnimationFrame(charge);
+    startAiming('charging');
   });
 
   new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  bestLabel.textContent = String(best);
   showLandingRange();
   draw();
   game.hidden = false;

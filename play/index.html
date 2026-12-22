@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Flip the bottle and land it upright as the target range narrows with your streak.">
+  <meta name="description" content="Land the bottle upright as the landing stripe moves and narrows with your streak.">
   <title>Bottle Flip — Basil Yousif</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="game.css">
   <script src="../theme.js"></script>
-  <script defer src="bottle-flip.js"></script>
+  <script defer src="bottle-flip.js?v=moving-target"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,13 +22,13 @@
   </header>
   <main class="container game" id="main">
     <h1>Bottle Flip</h1>
-    <p id="game-instructions">Drag up and release to flip. Aim for the marked power range to land upright. The range narrows after 3 landings in a row.</p>
+    <p id="game-instructions">Drag up on the desk and release to land upright on the stripe. The stripe moves after each landing and narrows as your streak grows.</p>
     <noscript><p>Turn on JavaScript to play Bottle Flip.</p></noscript>
 
     <section class="play-area" aria-label="Bottle Flip game" aria-describedby="game-instructions" hidden>
       <div class="score">
         <span>Streak <strong id="streak">0</strong></span>
-        <span>Best <strong id="best">0</strong></span>
+        <span>Personal best <strong id="best">0</strong></span>
       </div>
       <canvas class="desk" width="640" height="340" aria-hidden="true"></canvas>
       <div class="controls">
