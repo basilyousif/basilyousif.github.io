@@ -28,12 +28,7 @@
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 8px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
 }
-
-.desk:active { cursor: grabbing; }
 
 .controls {
   display: flex;

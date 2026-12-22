@@ -7,9 +7,9 @@
   <meta name="description" content="Land the bottle upright as the landing stripe moves and narrows with your streak.">
   <title>Bottle Flip — Basil Yousif</title>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="game.css?v=timing">
   <script src="../theme.js"></script>
-  <script defer src="bottle-flip.js?v=moving-target"></script>
+  <script defer src="bottle-flip.js?v=timing"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,7 @@
   </header>
   <main class="container game" id="main">
     <h1>Bottle Flip</h1>
-    <p id="game-instructions">Drag up on the desk and release to land upright on the stripe. The stripe moves after each landing and narrows as your streak grows.</p>
+    <p id="game-instructions">Press Flip to start the meter, then press Release when it reaches the marked range. The stripe moves after each landing and narrows as your streak grows.</p>
     <noscript><p>Turn on JavaScript to play Bottle Flip.</p></noscript>
 
     <section class="play-area" aria-label="Bottle Flip game" aria-describedby="game-instructions" hidden>
@@ -43,7 +43,7 @@
         <button type="button" class="flip" aria-describedby="flip-help">Flip</button>
       </div>
       <p class="game-status" role="status" aria-live="polite"></p>
-      <p class="game-help" id="flip-help">Press Flip to charge, then press Release to throw.</p>
+      <p class="game-help" id="flip-help">You can also use Space or Enter when the button is focused.</p>
     </section>
   </main>
 </body>

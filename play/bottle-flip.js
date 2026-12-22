@@ -28,7 +28,6 @@
 
   let pose = restingPose;
   let state = 'ready';
-  let pointer;
   let power = 0;
   let frameId;
   let streak = 0;
@@ -99,7 +98,7 @@
   function setState(next) {
     state = next;
     flip.textContent = next === 'charging' ? 'Release' : 'Flip';
-    flip.setAttribute('aria-disabled', String(next === 'flying' || next === 'dragging'));
+    flip.setAttribute('aria-disabled', String(next === 'flying'));
   }
 
   function trajectory(force, balancedPower) {
@@ -145,18 +144,16 @@
     meter.setAttribute('aria-description', `Landing range ${(min * 100).toFixed(1)} to ${(max * 100).toFixed(1)} percent`);
   }
 
-  function startAiming(mode) {
+  function startAiming() {
     cancelAnimationFrame(frameId);
     pose = restingPose;
     target = makeTarget(targetAnchor);
     showLandingRange();
     setPower(0);
-    setState(mode);
+    setState('charging');
     draw();
 
     const sliding = streak >= 5 && !reducedMotion.matches;
-    if (mode !== 'charging' && !sliding) return;
-
     const start = performance.now();
     function aim(now) {
       const elapsed = now - start;
@@ -165,10 +162,8 @@
         showLandingRange();
         draw();
       }
-      if (mode === 'charging') {
-        const phase = (elapsed / 1250) % 2;
-        setPower(1 - Math.abs(phase - 1));
-      }
+      const phase = (elapsed / 1250) % 2;
+      setPower(1 - Math.abs(phase - 1));
       frameId = requestAnimationFrame(aim);
     }
     frameId = requestAnimationFrame(aim);
@@ -229,52 +224,14 @@
     else frameId = requestAnimationFrame(now => advance((now - start) / 1000));
   }
 
-  desk.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || state === 'flying' || state === 'dragging') return;
-    pointer = { id: event.pointerId, y: event.clientY };
-    desk.setPointerCapture(event.pointerId);
-    startAiming('dragging');
-  });
-
-  function updateDrag(event) {
-    if (pointer?.id !== event.pointerId) return;
-    const dragDistance = pointer.y - event.clientY;
-    setPower(dragDistance / (desk.clientHeight * 0.46));
-  }
-
-  desk.addEventListener('pointermove', updateDrag);
-
-  desk.addEventListener('pointerup', event => {
-    if (pointer?.id !== event.pointerId) return;
-    updateDrag(event);
-    if (power >= 0.05) {
-      pointer = undefined;
-      throwBottle();
-    } else cancelDrag(event);
-  });
-
-  function cancelDrag(event) {
-    if (pointer?.id !== event.pointerId) return;
-    cancelAnimationFrame(frameId);
-    pointer = undefined;
-    target = makeTarget(targetAnchor);
-    showLandingRange();
-    setPower(0);
-    setState('ready');
-    draw();
-  }
-
-  desk.addEventListener('pointercancel', cancelDrag);
-  desk.addEventListener('lostpointercapture', cancelDrag);
-
   flip.addEventListener('click', () => {
-    if (state === 'flying' || state === 'dragging') return;
+    if (state === 'flying') return;
     if (state === 'charging') {
       throwBottle();
       return;
     }
 
-    startAiming('charging');
+    startAiming();
   });
 
   new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
