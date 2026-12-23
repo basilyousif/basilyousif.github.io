@@ -126,7 +126,6 @@ h1 {
   list-style: none;
 }
 
-.play-link { color: var(--muted); }
 
 .page-section {
   border-top: 1px solid var(--rule);
