@@ -147,6 +147,7 @@ h3 {
 }
 
 .project p, .experience-detail p { margin-top: 5px; }
+.project + .project { margin-top: 24px; }
 
 .experience-list { display: grid; gap: 26px; }
 
