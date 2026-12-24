@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Basil Yousif is a computer science student at UT Arlington. Explore NBAdb, QAgain, the LLM Routing Gateway, and his software engineering experience at Snap.">
+  <meta name="description" content="Basil Yousif is a computer science student at UT Arlington. Explore QAgain, NBAdb, 2Lane, and his software engineering experience at Snap.">
   <meta name="color-scheme" content="light dark">
   <title>Basil Yousif's Portfolio</title>
   <link rel="stylesheet" href="styles.css?v=intro-spacing">
@@ -93,15 +93,6 @@
       <section class="page-section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <article class="project">
-          <h3>NBAdb</h3>
-          <p class="tools">C++, Python, Flask, Gemini API, Docker, Render</p>
-          <p>Search 150K+ player-game records across six NBA seasons in plain English. Loading only the requested season cut median C++ query time by 82% (610 ms to 112 ms) in a local benchmark of single-season searches.</p>
-          <ul class="link-list" aria-label="NBAdb links">
-            <li><a href="https://nbadb-basil.onrender.com/" aria-label="NBAdb live demo">Live demo</a></li>
-            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="NBAdb on GitHub">GitHub</a></li>
-          </ul>
-        </article>
-        <article class="project">
           <h3>QAgain</h3>
           <p class="tools">Go, PostgreSQL, Docker Compose</p>
           <p>A distributed task queue that lets another worker pick up a job if the first worker crashes. Four workers processed 1.9× as many jobs per second as one in a local benchmark of 1,000 no-op jobs.</p>
@@ -112,13 +103,22 @@
           </ul>
         </article>
         <article class="project">
-          <h3>LLM Routing Gateway</h3>
+          <h3>NBAdb</h3>
+          <p class="tools">C++, Python, Flask, Gemini API, Docker, Render</p>
+          <p>Search 150K+ player-game records across six NBA seasons in plain English. Loading only the requested season cut median C++ query time by 82% (610 ms to 112 ms) in a local benchmark of single-season searches.</p>
+          <ul class="link-list" aria-label="NBAdb links">
+            <li><a href="https://nbadb-basil.onrender.com/" aria-label="NBAdb live demo">Live demo</a></li>
+            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="NBAdb on GitHub">GitHub</a></li>
+          </ul>
+        </article>
+        <article class="project">
+          <h3>2Lane</h3>
           <p class="tools">Python, FastAPI, Ollama, pytest</p>
           <p>Routes and streams responses from two local models. A 288-request benchmark measured how model choice affected response time and answer quality.</p>
-          <ul class="link-list" aria-label="LLM Routing Gateway links">
-            <li><a href="https://basilyousif.github.io/llm-routing-gateway/">Interactive replay</a></li>
-            <li><a href="https://github.com/basilyousif/llm-routing-gateway" aria-label="LLM Routing Gateway on GitHub">GitHub</a></li>
-            <li><a href="https://github.com/basilyousif/llm-routing-gateway/tree/main/benchmarks">Benchmarks</a></li>
+          <ul class="link-list" aria-label="2Lane links">
+            <li><a href="https://basilyousif.github.io/2lane/">Interactive replay</a></li>
+            <li><a href="https://github.com/basilyousif/2lane" aria-label="2Lane on GitHub">GitHub</a></li>
+            <li><a href="https://github.com/basilyousif/2lane/tree/main/benchmarks">Benchmarks</a></li>
           </ul>
         </article>
       </section>
