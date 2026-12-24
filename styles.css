@@ -107,7 +107,7 @@ nav a:hover { text-decoration: underline; }
 .theme-symbol::before { content: "\263E\FE0E"; }
 [data-theme="dark"] .theme-symbol::before { content: "\2600\FE0E"; }
 
-.intro { padding-block: clamp(34px, 7vw, 66px) 42px; }
+.intro { padding-block: clamp(10px, calc(7vw - 24px), 42px) 42px; }
 
 h1 {
   margin-bottom: 14px;
