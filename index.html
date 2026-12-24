@@ -30,9 +30,10 @@
       <p>I’m a computer science student at UT Arlington, graduating in May 2027. I’m interested in distributed systems, databases, cloud computing, AI/ML, and the infrastructure behind them.</p>
       <p>I interned at <a href="https://www.snap.com/?lang=en-US">Snap</a>, where I migrated a data pipeline for Lens recommendations and led work on a QR service that let callers request hosted QR images.</p>
       <p>I’m seeking new-grad software engineering roles starting in 2027.</p>
-      <ul class="link-list" aria-label="Profiles">
+      <ul class="link-list" aria-label="Intro links">
         <li><a href="https://github.com/basilyousif">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/basilyousif/">LinkedIn</a></li>
+        <li><a href="https://nbadb-basil.onrender.com/">Try NBAdb</a></li>
       </ul>
     </section>
 
@@ -52,7 +53,7 @@
             <div class="experience-detail">
               <p>Migrated an hourly pipeline that powers Lens recommendations. Across 92 comparable tasks, the migration cut BigQuery cost per job by 13% and data scanned by 44%, with estimated annual savings of $18.2K.</p>
               <p class="tools">Lens recommendations <span aria-hidden="true">·</span> SQL, Airflow, BigQuery, Grafana</p>
-              <p>Working with my manager and one other engineer, I built most of QR Service Phase 2 so callers could get a link to a hosted QR image while existing integrations kept working. I verified both formats in staging and handed off the remaining work while Phase 2 was still in progress.</p>
+              <p>Implemented hosted QR image URLs in a Go/gRPC service while preserving the inline format for existing callers. Verified both formats in staging before handing off Phase 2.</p>
               <p class="tools">QR Service <span aria-hidden="true">·</span> Go, gRPC, Protocol Buffers, C++ (existing renderer)</p>
             </div>
           </article>
@@ -94,18 +95,20 @@
         <article class="project">
           <h3>NBAdb</h3>
           <p class="tools">C++, Python, Flask, Gemini API, Docker, Render</p>
-          <p>Search NBA game logs in plain English for rankings, game logs, and player comparisons.</p>
+          <p>Search 150K+ player-game records across six NBA seasons in plain English. Loading only the requested season cut median C++ query time by 82% (610 ms to 112 ms) in a local benchmark of single-season searches.</p>
           <ul class="link-list" aria-label="NBAdb links">
-            <li><a href="https://nbadb-basil.onrender.com/" aria-label="Try the NBAdb live demo">demo</a></li>
-            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="View NBAdb on GitHub">source</a></li>
+            <li><a href="https://nbadb-basil.onrender.com/" aria-label="NBAdb live demo">Live demo</a></li>
+            <li><a href="https://github.com/basilyousif/NBAdb" aria-label="NBAdb on GitHub">GitHub</a></li>
           </ul>
         </article>
         <article class="project">
           <h3>QAgain</h3>
           <p class="tools">Go, PostgreSQL, Docker Compose</p>
-          <p>A distributed task queue with automatic crash recovery and retries.</p>
+          <p>A distributed task queue that lets another worker pick up a job if the first worker crashes. Four workers processed 1.9× as many jobs per second as one in a local benchmark of 1,000 no-op jobs.</p>
           <ul class="link-list" aria-label="QAgain links">
-            <li><a href="https://github.com/basilyousif/QAgain" aria-label="View QAgain on GitHub">source</a></li>
+            <li><a href="https://github.com/basilyousif/QAgain" aria-label="QAgain on GitHub">GitHub</a></li>
+            <li><a href="https://github.com/basilyousif/QAgain#crash-recovery-demo">Crash recovery walkthrough</a></li>
+            <li><a href="https://github.com/basilyousif/QAgain/blob/main/docs/benchmarks.md">Benchmarks</a></li>
           </ul>
         </article>
       </section>
